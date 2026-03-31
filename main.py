@@ -29,6 +29,7 @@ import json
 import threading
 import winsound
 import logging
+import uuid
 import paho.mqtt.client as mqtt
 
 # ─────────────────────────────────────────────
@@ -36,9 +37,9 @@ import paho.mqtt.client as mqtt
 # ─────────────────────────────────────────────
 SERIAL_PORT   = "COM17"       # AT port from Device Manager
 BAUD_RATE     = 115200
-MQTT_BROKER   = "broker.hivemq.com"   # or "localhost" if running local broker
+MQTT_BROKER   = "localhost"            # local Mosquitto broker
 MQTT_PORT     = 1883
-MQTT_CLIENT_ID = "SIM_A7670E_Client"
+MQTT_CLIENT_ID = f"SIM_A7670E_{uuid.uuid4().hex[:8]}"  # unique ID every run
 
 # MQTT Topics
 TOPIC_STATUS   = "sim/status"
